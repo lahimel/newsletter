@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Neighborhood — Monthly Newsletter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+  /*
+    =====================================================================
+    ONE-TIME SETUP — read this before publishing
+    =====================================================================
+    1. Create a Google Form with these exact question titles:
+         - Month            (dropdown: January ... December)
+         - Year             (short answer, e.g. 2026)
+         - Teaser English   (short answer)
+         - Teaser Marathi   (short answer)
+         - Newsletter PDF   (file upload)
+    2. Open the Form's linked Sheet (Responses tab -> the little sheet icon).
+    3. In the Sheet: File -> Share -> Publish to web -> select the response
+       sheet -> format "Comma-separated values (.csv)" -> Publish.
+    4. Copy that link and paste it below as CSV_URL.
+    5. In Drive, find the folder Google made for the form's file uploads
+       (named "<Form name> (File responses)"), select it, and set sharing
+       to "Anyone with the link" so download buttons work for visitors.
+    That's it — never edit this file again. New form submissions show up
+    on the site automatically within a few minutes.
+    =====================================================================
+  */
+  :root{
+    --ink:#1F2A3D;
+    --ink-soft:#5B6472;
+    --paper:#F6F1E3;
+    --paper-card:#FDFBF5;
+    --saffron:#E8952F;
+    --saffron-deep:#C97A1B;
+    --maroon:#8C2A34;
+    --sage:#5C7A5E;
+    --line: rgba(31,42,61,0.12);
+    --font-display:'Noto Serif Devanagari','Noto Serif',Georgia,serif;
+    --font-body:'Noto Sans Devanagari','Noto Sans',-apple-system,sans-serif;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--font-body); line-height:1.55; -webkit-font-smoothing:antialiased;}
+  [data-lang="en"] .mr{display:none;}
+  [data-lang="mr"] .en{display:none;}
+  a{color:inherit;}
+  button{font:inherit;}
+  :focus-visible{outline:3px solid var(--saffron-deep); outline-offset:2px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+
+  header{padding:40px 0 26px; border-bottom:1px solid var(--line);}
+  .masthead{display:flex; justify-content:space-between; align-items:flex-start; gap:20px; flex-wrap:wrap;}
+  .mast-eyebrow{font-weight:600; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--saffron-deep); margin:0 0 6px;}
+  [data-lang="mr"] .mast-eyebrow{letter-spacing:0.02em; text-transform:none;}
+  .mast-title{font-family:var(--font-display); font-weight:700; font-size:2.6rem; margin:0; color:var(--ink); line-height:1.1;}
+  .mast-tagline{margin:10px 0 0; color:var(--ink-soft); font-size:1.02rem; max-width:520px;}
+
+  .lang-toggle{position:relative; display:inline-flex; background:rgba(31,42,61,0.07); border-radius:999px; padding:4px; gap:2px; flex-shrink:0; margin-top:6px;}
+  .lang-thumb{position:absolute; top:4px; left:4px; height:calc(100% - 8px); width:56px; background:var(--ink); border-radius:999px; transition:transform .25s ease; z-index:0;}
+  @media (prefers-reduced-motion: reduce){ .lang-thumb{transition:none;} }
+  .lang-btn{position:relative; z-index:1; width:56px; text-align:center; background:none; border:none; padding:8px 0; border-radius:999px; font-weight:600; font-size:0.85rem; color:var(--ink-soft); cursor:pointer;}
+  .lang-btn[aria-pressed="true"]{color:var(--paper);}
+
+  .intro{padding:34px 0 6px; max-width:640px;}
+  .intro p{color:var(--ink-soft); font-size:1.02rem; margin:0;}
+
+  .issues{padding:30px 0 20px;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:22px;}
+
+  .tile{position:relative; background:var(--paper-card); border-radius:var(--radius); border:1px solid var(--line); padding:34px 20px 20px; box-shadow:0 1px 2px rgba(31,42,61,0.04); opacity:0; transform:translateY(10px); animation:rise .5s ease forwards;}
+  .grid .tile:nth-child(1){animation-delay:.02s} .grid .tile:nth-child(2){animation-delay:.06s}
+  .grid .tile:nth-child(3){animation-delay:.10s} .grid .tile:nth-child(4){animation-delay:.14s}
+  .grid .tile:nth-child(5){animation-delay:.18s} .grid .tile:nth-child(6){animation-delay:.22s}
+  .grid .tile:nth-child(7){animation-delay:.26s} .grid .tile:nth-child(8){animation-delay:.30s}
+  .grid .tile:nth-child(9){animation-delay:.34s} .grid .tile:nth-child(10){animation-delay:.38s}
+  .grid .tile:nth-child(11){animation-delay:.42s} .grid .tile:nth-child(12){animation-delay:.46s}
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  @media (prefers-reduced-motion: reduce){ .tile{animation:none; opacity:1; transform:none;} }
+  .tile:hover{box-shadow:0 6px 18px rgba(31,42,61,0.10); transform:translateY(-3px);}
+  .tile{transition:transform .18s ease, box-shadow .18s ease;}
+  @media (prefers-reduced-motion: reduce){ .tile{transition:none;} }
+
+  .stamp{position:absolute; top:-14px; left:18px; padding:7px 14px; border:2px solid var(--maroon); border-radius:3px; background:var(--paper-card); color:var(--maroon); transform:rotate(-5deg); font-weight:700; font-size:0.8rem; line-height:1.25; text-align:center; letter-spacing:0.02em;}
+  .tile:hover .stamp{transform:rotate(-2deg);}
+  .stamp{transition:transform .18s ease;}
+  @media (prefers-reduced-motion: reduce){ .stamp{transition:none;} }
+  .stamp::after{content:""; position:absolute; inset:3px; border:1px solid var(--maroon); border-radius:1px; pointer-events:none;}
+
+  .ribbon{position:absolute; top:-10px; right:14px; background:var(--saffron); color:var(--ink); font-weight:700; font-size:0.7rem; letter-spacing:0.05em; padding:4px 10px; border-radius:999px; transform:rotate(3deg);}
+
+  .tile-teaser{margin:2px 0 16px; font-size:0.95rem; color:var(--ink); min-height:44px;}
+  .tile-teaser.quiet{color:var(--ink-soft); font-style:italic;}
+
+  .badge{display:inline-flex; align-items:center; gap:6px; font-size:0.72rem; font-weight:700; padding:4px 11px; border-radius:20px; margin-bottom:14px;}
+  .badge-available{background:rgba(92,122,94,0.14); color:var(--sage);}
+  .badge-soon{background:rgba(31,42,61,0.06); color:var(--ink-soft);}
+  .badge-dot{width:6px; height:6px; border-radius:50%; background:currentColor; display:inline-block;}
+
+  .btn-download{display:inline-flex; align-items:center; gap:8px; width:100%; justify-content:center; background:var(--saffron); color:var(--ink); border:none; border-radius:7px; padding:10px 14px; font-weight:600; font-size:0.9rem; cursor:pointer; text-decoration:none;}
+  .btn-download:hover{background:var(--saffron-deep); color:#fff;}
+  .btn-download{transition:background .15s ease, color .15s ease;}
+  .btn-download[disabled]{background:rgba(31,42,61,0.06); color:var(--ink-soft); cursor:not-allowed;}
+
+  .btn-secondary{display:inline-flex; align-items:center; justify-content:center; width:100%; margin-top:8px; background:none; border:none; color:var(--maroon); font-weight:600; font-size:0.82rem; text-decoration:underline; cursor:pointer; padding:4px 0;}
+  .btn-secondary.disabled{color:var(--ink-soft); text-decoration:none; cursor:not-allowed;}
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(31,42,61,0.55); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;}
+  .modal-overlay[hidden]{display:none;}
+  .modal{background:var(--paper-card); border-radius:var(--radius); width:min(760px, 100%); max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+  .modal-head{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line);}
+  .modal-title{font-family:var(--font-display); font-weight:700; color:var(--ink); font-size:1.02rem;}
+  .modal-close{background:none; border:1px solid var(--line); border-radius:7px; padding:6px 14px; font-weight:600; font-size:0.85rem; color:var(--ink-soft); cursor:pointer; flex-shrink:0;}
+  .modal-close:hover{background:rgba(31,42,61,0.06);}
+  .modal-body{flex:1; background:#525659;}
+  .modal-body iframe{width:100%; height:min(72vh, 640px); border:none; display:block;}
+
+  .empty-state{grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--ink-soft); border:1px dashed var(--line); border-radius:var(--radius);}
+  .empty-state strong{display:block; color:var(--ink); font-family:var(--font-display); font-size:1.3rem; margin-bottom:8px;}
+
+  footer{border-top:1px solid var(--line); margin-top:30px; padding:26px 0 40px;}
+  footer p{color:var(--ink-soft); font-size:0.92rem; margin:0;}
+  footer a{color:var(--maroon); font-weight:600; text-decoration:underline;}
+
+  @media (max-width:560px){ .mast-title{font-size:2rem;} .masthead{flex-direction:column;} }
+</style>
+</head>
+<body data-lang="en">
+
+<div class="wrap">
+  <header>
+    <div class="masthead">
+      <div>
+        <p class="mast-eyebrow"><span class="en">Monthly Newsletter</span><span class="mr">मासिक बातमीपत्र</span></p>
+        <h1 class="mast-title"><span class="en">Our Neighborhood</span><span class="mr">आपला परिसर</span></h1>
+        <p class="mast-tagline">
+          <span class="en">Community news and updates, one issue at a time.</span>
+          <span class="mr">समाजातील बातम्या आणि घडामोडी, दर महिन्याला एक अंक.</span>
+        </p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language / भाषा">
+        <span class="lang-thumb" id="langThumb"></span>
+        <button class="lang-btn" data-set-lang="en" aria-pressed="true" id="btnEn">EN</button>
+        <button class="lang-btn" data-set-lang="mr" aria-pressed="false" id="btnMr">मर</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="intro">
+    <p class="en">Every month we publish a fresh issue with updates from our neighborhood. Browse past issues, read the latest, or download any edition to keep for later.</p>
+    <p class="mr">आम्ही दर महिन्याला आपल्या परिसरातील घडामोडींसह नवीन अंक प्रकाशित करतो. मागील अंक पाहा, नवीनतम अंक वाचा, किंवा नंतर वाचण्यासाठी कोणताही अंक डाउनलोड करा.</p>
+  </section>
+
+  <section class="issues">
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <footer>
+    <p class="en">Have news to share? <a href="#">Get in touch</a> to be part of next month's issue.</p>
+    <p class="mr">तुमच्याकडे बातमी आहे का? पुढील अंकात सामील होण्यासाठी <a href="#">संपर्क करा</a>.</p>
+  </footer>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <span id="modalTitle" class="modal-title"></span>
+      <button class="modal-close" id="modalClose"><span class="en">Close</span><span class="mr">बंद करा</span></button>
+    </div>
+    <div class="modal-body">
+      <iframe id="modalFrame" src="" title="Newsletter preview" loading="lazy"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  // =====================================================================
+  // PASTE YOUR PUBLISHED GOOGLE SHEET CSV LINK HERE (see setup notes above)
+  // =====================================================================
+  const CONFIG = {
+    csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSt7bnpQsp071oNrKDbqMlb12WELpALeUtGrat2kEjBTkw_GV5Im14xWGKrIvZjx9V7I3FU7xZYL3PP/pub?gid=132082422&single=true&output=csv"
+  };
+
+  // ---------- language toggle ----------
+  const btnEn = document.getElementById('btnEn');
+  const btnMr = document.getElementById('btnMr');
+  const thumb = document.getElementById('langThumb');
+  function setLang(lang){
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+    btnMr.setAttribute('aria-pressed', String(lang === 'mr'));
+    thumb.style.transform = lang === 'mr' ? 'translateX(56px)' : 'translateX(0)';
+    updateModalTitle();
+  }
+  btnEn.addEventListener('click', () => setLang('en'));
+  btnMr.addEventListener('click', () => setLang('mr'));
+
+  // ---------- month lookup ----------
+  const monthsEn = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const monthsMr = ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+  function monthIndex(name){
+    return monthsEn.findIndex(m => m.toLowerCase() === String(name || '').trim().toLowerCase());
+  }
+
+  // ---------- Drive link helper ----------
+  function toDriveDownloadLink(rawUrl){
+    if (!rawUrl) return null;
+    const match = String(rawUrl).match(/[-\w]{25,}/);
+    if (!match) return rawUrl;
+    return `https://drive.google.com/uc?export=download&id=${match[0]}`;
+  }
+  function toDrivePreviewLink(rawUrl){
+    if (!rawUrl) return null;
+    const match = String(rawUrl).match(/[-\w]{25,}/);
+    if (!match) return null;
+    return `https://drive.google.com/file/d/${match[0]}/preview`;
+  }
+  function escapeAttr(str){
+    return String(str || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  }
+
+  const grid = document.getElementById('grid');
+
+  function emptyState(kind){
+    const messages = {
+      setup: {
+        en: 'Paste your Google Sheet CSV link into CONFIG.csvUrl to bring this page to life.',
+        mr: 'हे पान सुरू करण्यासाठी CONFIG.csvUrl मध्ये तुमची Google Sheet CSV लिंक टाका.'
+      },
+      empty: {
+        en: 'No issues yet — check back soon!',
+        mr: 'अद्याप कोणतेही अंक नाहीत — कृपया लवकरच पुन्हा पहा!'
+      },
+      error: {
+        en: "Couldn't load issues right now. Please refresh in a moment.",
+        mr: 'सध्या अंक लोड होऊ शकले नाहीत. कृपया थोड्या वेळाने पुन्हा प्रयत्न करा.'
+      }
+    };
+    const m = messages[kind];
+    return `<div class="empty-state">
+      <strong class="en">Nothing here yet</strong><strong class="mr">येथे अद्याप काही नाही</strong>
+      <span class="en">${m.en}</span><span class="mr">${m.mr}</span>
+    </div>`;
+  }
+
+  function renderTile(item, isLatest){
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    const dl = toDriveDownloadLink(item.fileLink);
+    const preview = toDrivePreviewLink(item.fileLink);
+    tile.innerHTML = `
+      ${isLatest ? `<span class="ribbon"><span class="en">Latest</span><span class="mr">नवीनतम</span></span>` : ''}
+      <div class="stamp"><span class="en">${monthsEn[item.mIdx].toUpperCase()}</span><span class="mr">${monthsMr[item.mIdx]}</span><br>${item.year}</div>
+      <p class="tile-teaser">
+        <span class="en">${item.teaserEn || 'Read this month\'s issue'}</span>
+        <span class="mr">${item.teaserMr || 'हा महिन्याचा अंक वाचा'}</span>
+      </p>
+      <span class="badge badge-available"><span class="badge-dot"></span><span class="en">Available</span><span class="mr">उपलब्ध</span></span>
+      <div>
+        ${preview
+          ? `<button class="btn-download btn-read" data-preview="${preview}" data-midx="${item.mIdx}" data-year="${item.year}" data-teaser-en="${escapeAttr(item.teaserEn)}" data-teaser-mr="${escapeAttr(item.teaserMr)}"><span class="en">Read Issue</span><span class="mr">अंक वाचा</span></button>`
+          : `<button class="btn-download" disabled><span class="en">No file attached</span><span class="mr">फाईल संलग्न नाही</span></button>`}
+        ${dl
+          ? `<a class="btn-secondary" href="${dl}" target="_blank" rel="noopener"><span class="en">Download PDF</span><span class="mr">पीडीएफ डाउनलोड करा</span></a>`
+          : ''}
+      </div>`;
+    return tile;
+  }
+
+  function renderComingSoon(mIdx, year){
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.innerHTML = `
+      <div class="stamp"><span class="en">${monthsEn[mIdx].toUpperCase()}</span><span class="mr">${monthsMr[mIdx]}</span><br>${year}</div>
+      <p class="tile-teaser quiet"><span class="en">Next issue in the works.</span><span class="mr">पुढील अंक तयार होत आहे.</span></p>
+      <span class="badge badge-soon"><span class="badge-dot"></span><span class="en">Coming Soon</span><span class="mr">लवकरच येत आहे</span></span>
+      <button class="btn-download" disabled><span class="en">Not yet published</span><span class="mr">अद्याप प्रकाशित नाही</span></button>`;
+    return tile;
+  }
+
+  async function loadIssues(){
+    if (!CONFIG.csvUrl || CONFIG.csvUrl.includes('PASTE_YOUR')){
+      grid.innerHTML = emptyState('setup');
+      return;
+    }
+    try{
+      const res = await fetch(CONFIG.csvUrl, {cache:'no-store'});
+      if (!res.ok) throw new Error('Sheet fetch failed');
+      const text = await res.text();
+      const parsed = Papa.parse(text, {header:true, skipEmptyLines:true});
+
+      const items = parsed.data
+        .map(row => ({
+          mIdx: monthIndex(row['Month']),
+          year: parseInt(row['Year'], 10),
+          teaserEn: (row['Teaser English'] || '').trim(),
+          teaserMr: (row['Teaser Marathi'] || '').trim(),
+          fileLink: row['Newsletter PDF'] || ''
+        }))
+        .filter(item => item.mIdx !== -1 && !isNaN(item.year))
+        .sort((a, b) => (a.year - b.year) || (a.mIdx - b.mIdx));
+
+      if (items.length === 0){
+        grid.innerHTML = emptyState('empty');
+        return;
+      }
+
+      grid.innerHTML = '';
+      items.forEach((item, i) => grid.appendChild(renderTile(item, i === items.length - 1)));
+
+      // trailing "coming soon" tile for the month right after the latest issue
+      const last = items[items.length - 1];
+      const nextMIdx = (last.mIdx + 1) % 12;
+      const nextYear = last.mIdx === 11 ? last.year + 1 : last.year;
+      grid.appendChild(renderComingSoon(nextMIdx, nextYear));
+
+    }catch(err){
+      console.error(err);
+      grid.innerHTML = emptyState('error');
+    }
+  }
+
+  // ---------- read-in-page modal ----------
+  const modalOverlay = document.getElementById('modalOverlay');
+  const modalFrame = document.getElementById('modalFrame');
+  const modalTitleEl = document.getElementById('modalTitle');
+  const modalClose = document.getElementById('modalClose');
+  let currentModalItem = null;
+
+  function updateModalTitle(){
+    if (!currentModalItem) return;
+    const lang = document.body.getAttribute('data-lang');
+    const monthName = lang === 'mr' ? monthsMr[currentModalItem.mIdx] : monthsEn[currentModalItem.mIdx];
+    const teaser = lang === 'mr' ? currentModalItem.teaserMr : currentModalItem.teaserEn;
+    modalTitleEl.textContent = `${monthName} ${currentModalItem.year}${teaser ? ' — ' + teaser : ''}`;
+  }
+  function openModal(previewUrl, mIdx, year, teaserEn, teaserMr){
+    currentModalItem = {mIdx, year, teaserEn, teaserMr};
+    updateModalTitle();
+    modalFrame.src = previewUrl;
+    modalOverlay.hidden = false;
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalOverlay.hidden = true;
+    modalFrame.src = '';
+    currentModalItem = null;
+  }
+  modalClose.addEventListener('click', closeModal);
+  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalOverlay.hidden) closeModal(); });
+
+  grid.addEventListener('click', (e) => {
+    const btn = e.target.closest('.btn-read');
+    if (!btn || btn.disabled) return;
+    openModal(btn.dataset.preview, Number(btn.dataset.midx), btn.dataset.year, btn.dataset.teaserEn, btn.dataset.teaserMr);
+  });
+
+  loadIssues();
+</script>
+
+</body>
+</html>

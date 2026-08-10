@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Add This Month's Issue — Our Neighborhood</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif:wght@600;700&family=Noto+Serif+Devanagari:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  /*
+    =====================================================================
+    ONE-TIME SETUP
+    =====================================================================
+    This page is not linked from the homepage on purpose — keep this URL
+    private and only share it with whoever uploads each month's issue.
+
+    1. Build your Google Form first (see the setup guide for exact fields).
+    2. On the Form, click Send -> the "<>" embed icon -> copy the src URL
+       from the <iframe> code Google gives you.
+    3. Paste that URL below as FORM_EMBED_URL.
+    =====================================================================
+  */
+  :root{
+    --ink:#1F2A3D;
+    --ink-soft:#5B6472;
+    --paper:#F6F1E3;
+    --paper-card:#FDFBF5;
+    --saffron:#E8952F;
+    --saffron-deep:#C97A1B;
+    --maroon:#8C2A34;
+    --line: rgba(31,42,61,0.12);
+    --font-display:'Noto Serif Devanagari','Noto Serif',Georgia,serif;
+    --font-body:'Noto Sans Devanagari','Noto Sans',-apple-system,sans-serif;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--font-body); line-height:1.55;}
+  [data-lang="en"] .mr{display:none;}
+  [data-lang="mr"] .en{display:none;}
+  a{color:var(--maroon); font-weight:600;}
+  .wrap{max-width:760px; margin:0 auto; padding:40px 24px 60px;}
+
+  .eyebrow{font-weight:600; font-size:0.78rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--saffron-deep); margin:0 0 6px;}
+  [data-lang="mr"] .eyebrow{letter-spacing:0.02em; text-transform:none;}
+  h1{font-family:var(--font-display); font-weight:700; font-size:2rem; margin:0 0 14px; line-height:1.15;}
+
+  .note{background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:28px; font-size:0.95rem; color:var(--ink-soft);}
+  .note b{color:var(--ink);}
+
+  .lang-toggle{position:relative; display:inline-flex; background:rgba(31,42,61,0.07); border-radius:999px; padding:4px; gap:2px; margin-bottom:24px;}
+  .lang-thumb{position:absolute; top:4px; left:4px; height:calc(100% - 8px); width:56px; background:var(--ink); border-radius:999px; transition:transform .25s ease;}
+  .lang-btn{position:relative; z-index:1; width:56px; text-align:center; background:none; border:none; padding:8px 0; border-radius:999px; font-weight:600; font-size:0.85rem; color:var(--ink-soft); cursor:pointer;}
+  .lang-btn[aria-pressed="true"]{color:var(--paper);}
+
+  .form-frame-wrap{background:var(--paper-card); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  iframe{width:100%; height:1100px; border:none; display:block;}
+
+  .placeholder{padding:60px 24px; text-align:center; color:var(--ink-soft);}
+  .placeholder strong{display:block; color:var(--ink); font-family:var(--font-display); font-size:1.2rem; margin-bottom:8px;}
+</style>
+</head>
+<body data-lang="en">
+
+<div class="wrap">
+  <p class="eyebrow"><span class="en">Newsletter Admin</span><span class="mr">बातमीपत्र व्यवस्थापन</span></p>
+  <h1><span class="en">Add This Month's Issue</span><span class="mr">या महिन्याचा अंक जोडा</span></h1>
+
+  <div class="lang-toggle" role="group" aria-label="Language / भाषा">
+    <span class="lang-thumb" id="langThumb"></span>
+    <button class="lang-btn" data-set-lang="en" aria-pressed="true" id="btnEn">EN</button>
+    <button class="lang-btn" data-set-lang="mr" aria-pressed="false" id="btnMr">मर</button>
+  </div>
+
+  <div class="note">
+    <p class="en"><b>Before you start:</b> have the newsletter PDF ready on your device, and know which month it's for. Fill in both the English and Marathi one-line summary if you can — the website shows whichever one the visitor has selected.</p>
+    <p class="mr"><b>सुरू करण्यापूर्वी:</b> तुमच्या डिव्हाइसवर बातमीपत्राची पीडीएफ तयार ठेवा, आणि हा अंक कोणत्या महिन्यासाठी आहे ते लक्षात ठेवा. शक्य असल्यास इंग्रजी आणि मराठी दोन्ही भाषेत एक-ओळीचा सारांश भरा — संकेतस्थळ अभ्यागताने निवडलेली भाषा दाखवते.</p>
+  </div>
+
+  <div class="form-frame-wrap" id="formFrameWrap">
+    <!-- placeholder shown until FORM_EMBED_URL below is set -->
+  </div>
+</div>
+
+<script>
+  // =====================================================================
+  // PASTE YOUR GOOGLE FORM EMBED URL HERE (see setup notes above)
+  // =====================================================================
+  const FORM_EMBED_URL = "https://docs.google.com/forms/d/e/1FAIpQLScm5MwrZqGiW7xVjoicnHKY4OUskaOJyOzso57JxLo_AmvYaQ/viewform?embedded=true";
+
+  const btnEn = document.getElementById('btnEn');
+  const btnMr = document.getElementById('btnMr');
+  const thumb = document.getElementById('langThumb');
+  function setLang(lang){
+    document.body.setAttribute('data-lang', lang);
+    document.documentElement.setAttribute('lang', lang);
+    btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+    btnMr.setAttribute('aria-pressed', String(lang === 'mr'));
+    thumb.style.transform = lang === 'mr' ? 'translateX(56px)' : 'translateX(0)';
+  }
+  btnEn.addEventListener('click', () => setLang('en'));
+  btnMr.addEventListener('click', () => setLang('mr'));
+
+  const wrap = document.getElementById('formFrameWrap');
+  if (!FORM_EMBED_URL || FORM_EMBED_URL.includes('PASTE_YOUR')){
+    wrap.innerHTML = `<div class="placeholder">
+      <strong class="en">Form not connected yet</strong><strong class="mr">फॉर्म अद्याप जोडलेला नाही</strong>
+      <span class="en">Paste your Google Form embed URL into FORM_EMBED_URL in this file.</span>
+      <span class="mr">या फाईलमध्ये FORM_EMBED_URL मध्ये तुमची Google Form एम्बेड लिंक टाका.</span>
+    </div>`;
+  } else {
+    wrap.innerHTML = `<iframe src="${FORM_EMBED_URL}" title="Add newsletter issue">Loading…</iframe>`;
+  }
+</script>
+
+</body>
+</html>
