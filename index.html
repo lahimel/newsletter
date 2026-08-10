@@ -110,15 +110,17 @@
   .btn-secondary{display:inline-flex; align-items:center; justify-content:center; width:100%; margin-top:8px; background:none; border:none; color:var(--maroon); font-weight:600; font-size:0.82rem; text-decoration:underline; cursor:pointer; padding:4px 0;}
   .btn-secondary.disabled{color:var(--ink-soft); text-decoration:none; cursor:not-allowed;}
 
-  .modal-overlay{position:fixed; inset:0; background:rgba(31,42,61,0.55); display:flex; align-items:center; justify-content:center; padding:20px; z-index:50;}
-  .modal-overlay[hidden]{display:none;}
-  .modal{background:var(--paper-card); border-radius:var(--radius); width:min(760px, 100%); max-height:90vh; display:flex; flex-direction:column; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.3);}
-  .modal-head{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid var(--line);}
-  .modal-title{font-family:var(--font-display); font-weight:700; color:var(--ink); font-size:1.02rem;}
-  .modal-close{background:none; border:1px solid var(--line); border-radius:7px; padding:6px 14px; font-weight:600; font-size:0.85rem; color:var(--ink-soft); cursor:pointer; flex-shrink:0;}
-  .modal-close:hover{background:rgba(31,42,61,0.06);}
-  .modal-body{flex:1; background:#525659;}
-  .modal-body iframe{width:100%; height:min(72vh, 640px); border:none; display:block;}
+  .reader{display:none;}
+  .reader.active{display:block;}
+  .reader-bar{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 0 16px; flex-wrap:wrap;}
+  .reader-back{background:none; border:1px solid var(--line); border-radius:7px; padding:8px 16px; font-weight:600; font-size:0.9rem; color:var(--ink-soft); cursor:pointer;}
+  .reader-back:hover{background:rgba(31,42,61,0.06);}
+  .reader-title{font-family:var(--font-display); font-weight:700; color:var(--ink); font-size:1.15rem; flex:1;}
+  .reader-download{background:var(--saffron); color:var(--ink); border-radius:7px; padding:8px 16px; font-weight:600; font-size:0.85rem; text-decoration:none;}
+  .reader-download:hover{background:var(--saffron-deep); color:#fff;}
+  .reader-frame-wrap{border:1px solid var(--line); border-radius:var(--radius); overflow:hidden; background:#525659; margin-bottom:30px;}
+  .reader-frame-wrap iframe{width:100%; height:82vh; border:none; display:block;}
+  @media (max-width:560px){ .reader-frame-wrap iframe{height:70vh;} }
 
   .empty-state{grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--ink-soft); border:1px dashed var(--line); border-radius:var(--radius);}
   .empty-state strong{display:block; color:var(--ink); font-family:var(--font-display); font-size:1.3rem; margin-bottom:8px;}
@@ -151,31 +153,36 @@
     </div>
   </header>
 
-  <section class="intro">
-    <p class="en">Every month we publish a fresh issue with updates from our neighborhood. Browse past issues, read the latest, or download any edition to keep for later.</p>
-    <p class="mr">आम्ही दर महिन्याला आपल्या परिसरातील घडामोडींसह नवीन अंक प्रकाशित करतो. मागील अंक पाहा, नवीनतम अंक वाचा, किंवा नंतर वाचण्यासाठी कोणताही अंक डाउनलोड करा.</p>
-  </section>
+  <div id="browseView">
+    <section class="intro">
+      <p class="en">Every month we publish a fresh issue with updates from our neighborhood. Browse past issues, read the latest, or download any edition to keep for later.</p>
+      <p class="mr">आम्ही दर महिन्याला आपल्या परिसरातील घडामोडींसह नवीन अंक प्रकाशित करतो. मागील अंक पाहा, नवीनतम अंक वाचा, किंवा नंतर वाचण्यासाठी कोणताही अंक डाउनलोड करा.</p>
+    </section>
 
-  <section class="issues">
-    <div class="grid" id="grid"></div>
-  </section>
+    <section class="issues">
+      <div class="grid" id="grid"></div>
+    </section>
 
-  <footer>
-    <p class="en">Have news to share? <a href="#">Get in touch</a> to be part of next month's issue.</p>
-    <p class="mr">तुमच्याकडे बातमी आहे का? पुढील अंकात सामील होण्यासाठी <a href="#">संपर्क करा</a>.</p>
-  </footer>
-</div>
-
-<div class="modal-overlay" id="modalOverlay" hidden>
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-head">
-      <span id="modalTitle" class="modal-title"></span>
-      <button class="modal-close" id="modalClose"><span class="en">Close</span><span class="mr">बंद करा</span></button>
-    </div>
-    <div class="modal-body">
-      <iframe id="modalFrame" src="" title="Newsletter preview" loading="lazy"></iframe>
-    </div>
+    <footer>
+      <p class="en">Have news to share? <a href="#">Get in touch</a> to be part of next month's issue.</p>
+      <p class="mr">तुमच्याकडे बातमी आहे का? पुढील अंकात सामील होण्यासाठी <a href="#">संपर्क करा</a>.</p>
+    </footer>
   </div>
+
+  <section class="reader" id="readerView">
+    <div class="reader-bar">
+      <button class="reader-back" id="readerBack">
+        <span class="en">← Back to issues</span><span class="mr">← अंकांकडे परत जा</span>
+      </button>
+      <span class="reader-title" id="readerTitle"></span>
+      <a class="reader-download" id="readerDownload" href="#" target="_blank" rel="noopener">
+        <span class="en">Download</span><span class="mr">डाउनलोड</span>
+      </a>
+    </div>
+    <div class="reader-frame-wrap">
+      <iframe id="readerFrame" src="" title="Newsletter"></iframe>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -196,7 +203,7 @@
     btnEn.setAttribute('aria-pressed', String(lang === 'en'));
     btnMr.setAttribute('aria-pressed', String(lang === 'mr'));
     thumb.style.transform = lang === 'mr' ? 'translateX(56px)' : 'translateX(0)';
-    updateModalTitle();
+    updateReaderTitle();
   }
   btnEn.addEventListener('click', () => setLang('en'));
   btnMr.addEventListener('click', () => setLang('mr'));
@@ -264,7 +271,7 @@
       <span class="badge badge-available"><span class="badge-dot"></span><span class="en">Available</span><span class="mr">उपलब्ध</span></span>
       <div>
         ${preview
-          ? `<button class="btn-download btn-read" data-preview="${preview}" data-midx="${item.mIdx}" data-year="${item.year}" data-teaser-en="${escapeAttr(item.teaserEn)}" data-teaser-mr="${escapeAttr(item.teaserMr)}"><span class="en">Read Issue</span><span class="mr">अंक वाचा</span></button>`
+          ? `<button class="btn-download btn-read" data-preview="${preview}" data-download="${dl || ''}" data-midx="${item.mIdx}" data-year="${item.year}" data-teaser-en="${escapeAttr(item.teaserEn)}" data-teaser-mr="${escapeAttr(item.teaserMr)}"><span class="en">Read Issue</span><span class="mr">अंक वाचा</span></button>`
           : `<button class="btn-download" disabled><span class="en">No file attached</span><span class="mr">फाईल संलग्न नाही</span></button>`}
         ${dl
           ? `<a class="btn-secondary" href="${dl}" target="_blank" rel="noopener"><span class="en">Download PDF</span><span class="mr">पीडीएफ डाउनलोड करा</span></a>`
@@ -336,40 +343,44 @@
     }
   }
 
-  // ---------- read-in-page modal ----------
-  const modalOverlay = document.getElementById('modalOverlay');
-  const modalFrame = document.getElementById('modalFrame');
-  const modalTitleEl = document.getElementById('modalTitle');
-  const modalClose = document.getElementById('modalClose');
-  let currentModalItem = null;
+  // ---------- full-page reader view ----------
+  const browseView = document.getElementById('browseView');
+  const readerView = document.getElementById('readerView');
+  const readerFrame = document.getElementById('readerFrame');
+  const readerTitleEl = document.getElementById('readerTitle');
+  const readerDownload = document.getElementById('readerDownload');
+  const readerBack = document.getElementById('readerBack');
+  let currentReaderItem = null;
 
-  function updateModalTitle(){
-    if (!currentModalItem) return;
+  function updateReaderTitle(){
+    if (!currentReaderItem) return;
     const lang = document.body.getAttribute('data-lang');
-    const monthName = lang === 'mr' ? monthsMr[currentModalItem.mIdx] : monthsEn[currentModalItem.mIdx];
-    const teaser = lang === 'mr' ? currentModalItem.teaserMr : currentModalItem.teaserEn;
-    modalTitleEl.textContent = `${monthName} ${currentModalItem.year}${teaser ? ' — ' + teaser : ''}`;
+    const monthName = lang === 'mr' ? monthsMr[currentReaderItem.mIdx] : monthsEn[currentReaderItem.mIdx];
+    const teaser = lang === 'mr' ? currentReaderItem.teaserMr : currentReaderItem.teaserEn;
+    readerTitleEl.textContent = `${monthName} ${currentReaderItem.year}${teaser ? ' — ' + teaser : ''}`;
   }
-  function openModal(previewUrl, mIdx, year, teaserEn, teaserMr){
-    currentModalItem = {mIdx, year, teaserEn, teaserMr};
-    updateModalTitle();
-    modalFrame.src = previewUrl;
-    modalOverlay.hidden = false;
-    modalClose.focus();
+  function showReader(previewUrl, downloadUrl, mIdx, year, teaserEn, teaserMr){
+    currentReaderItem = {mIdx, year, teaserEn, teaserMr};
+    updateReaderTitle();
+    readerFrame.src = previewUrl;
+    readerDownload.href = downloadUrl || '#';
+    readerDownload.style.display = downloadUrl ? '' : 'none';
+    browseView.style.display = 'none';
+    readerView.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'instant'});
   }
-  function closeModal(){
-    modalOverlay.hidden = true;
-    modalFrame.src = '';
-    currentModalItem = null;
+  function hideReader(){
+    readerView.classList.remove('active');
+    browseView.style.display = '';
+    readerFrame.src = '';
+    currentReaderItem = null;
   }
-  modalClose.addEventListener('click', closeModal);
-  modalOverlay.addEventListener('click', (e) => { if (e.target === modalOverlay) closeModal(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modalOverlay.hidden) closeModal(); });
+  readerBack.addEventListener('click', hideReader);
 
   grid.addEventListener('click', (e) => {
     const btn = e.target.closest('.btn-read');
     if (!btn || btn.disabled) return;
-    openModal(btn.dataset.preview, Number(btn.dataset.midx), btn.dataset.year, btn.dataset.teaserEn, btn.dataset.teaserMr);
+    showReader(btn.dataset.preview, btn.dataset.download, Number(btn.dataset.midx), btn.dataset.year, btn.dataset.teaserEn, btn.dataset.teaserMr);
   });
 
   loadIssues();
