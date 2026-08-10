@@ -295,7 +295,17 @@
       const text = await res.text();
       const parsed = Papa.parse(text, {header:true, skipEmptyLines:true});
 
+      // Google Forms question titles sometimes carry trailing spaces into
+      // the Sheet's column headers — normalize keys so lookups below are
+      // immune to that.
+      function normalizeRow(row){
+        const out = {};
+        Object.keys(row).forEach(k => { out[k.trim()] = row[k]; });
+        return out;
+      }
+
       const items = parsed.data
+        .map(normalizeRow)
         .map(row => ({
           mIdx: monthIndex(row['Month']),
           year: parseInt(row['Year'], 10),
